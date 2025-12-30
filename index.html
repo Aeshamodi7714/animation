@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced CSS – Unique Demo</title>
+
+<style>
+/* ========== GLOBAL ========== */
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg,#fdfbfb,#ebedee);
+    margin:0;
+    padding:20px;
+}
+section{
+    background:white;
+    padding:20px;
+    margin-bottom:40px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+h2{
+    border-left:6px solid #673ab7;
+    padding-left:10px;
+    color:#333;
+}
+
+/* ========== 1. HOVER ROTATE (3D) ========== */
+.rotate-box{
+    width:140px;
+    height:140px;
+    background:linear-gradient(45deg,#98f1f1,#ff9800);
+    transition:transform 0.8s;
+}
+.rotate-box:hover{
+    transform: rotate(180deg);
+}
+
+/* ========== 2. FLEX VS GRID (LABELLED) ========== */
+.flex-box,.grid-box{
+    margin-top:10px;
+}
+.flex-box{
+    display:flex;
+    /* justify-content:space-between; */
+     gap: 10px;
+}
+.grid-box{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(100px,1fr));
+    gap: 200px;
+}
+.item{
+    background:#3f51b5;
+    color:white;
+    padding:15px;
+    margin:5px;
+    border-radius:6px;
+    text-align:center;
+}
+
+/* ========== 3. JUSTIFY CONTENT SHOWCASE ========== */
+.justify{
+    display:flex;
+    background:#f1f1f1;
+    padding:10px;
+    margin:8px 0;
+}
+.justify span{
+    background:#50489c;
+    width:40px;
+    height:40px;
+    margin:5px;
+}
+
+/* ========== 4. TEXT STROKE (GLOW EFFECT) ========== */
+.stroke-text{
+    font-size:48px;
+    text-align:center;
+    color:transparent;
+    -webkit-text-stroke:2px #000;
+    text-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+/* ========== 5. CSS COLUMNS (NEWSPAPER) ========== */
+.columns{
+    column-count:3;
+    column-rule:2px dashed #999;
+    text-align:justify;
+}
+
+/* ========== 6. HYPHENS ALL TYPES ========== */
+.hyphen-box p{
+    width:220px;
+    border:1px solid #ccc;
+    padding:8px;
+    margin:5px 0;
+}
+.h-none{hyphens:none;}
+.h-manual{hyphens:manual;}
+.h-auto{hyphens:auto;}
+
+/* ========== 7. TRANSFORM ORIGIN CLOCK ========== */
+.origin-box{
+    width:60px;
+    height:60px;
+    background:#91f3f3;
+    transform-origin: bottom;
+    animation:clock 2s infinite linear;
+}
+@keyframes clock{
+    to{transform:rotate(360deg);}
+}
+
+
+
+/* ========== 8. ALL TRANSFORMS (ON HOVER) ========== */
+.transform-box{
+    width:130px;
+    height:130px;
+    background:#e91e63;
+    transition:2s;
+}
+.transform-box:hover{
+    transform: translate(30px) rotate(25deg) scale(1.2) skew(10deg);
+}
+
+/* ========== 9. 3D FLIP CARD ========== */
+.flip{
+    width:140px;
+    height:140px;
+    perspective:800px;
+}
+.flip div{
+    width:100%;
+    height:100%;
+    background:#ff9800;
+    animation:flip 3s infinite;
+}
+@keyframes flip{
+    to{transform:rotateY(360deg);}
+}
+
+/* ========== 10. TRANSITION DEMO ========== */
+.transition-box{
+    width:120px;
+    height:120px;
+    background:#4caf50;
+    transition: width 0.6s ease, background 1s linear;
+}
+.transition-box:hover{
+    width:200px;
+    background:#f44336;
+}
+
+/* ========== 11. WINDOW MOVE ANIMATION ========== */
+.move-box{
+    width:60px;
+    height:60px;
+    background:#db9bf8;
+    animation:travel 5s infinite;
+}
+@keyframes travel{
+    0%{transform:translate(0,0);}
+    50%{transform:translate(80vw,0) rotate(360deg);}
+    100%{transform:translate(0,0);}
+}
+
+/* ========== 12. Z-INDEX STACK ========== */
+.stack{
+    position:relative;
+    height:180px;
+}
+.stack div{
+    position:absolute;
+    width:120px;
+    height:120px;
+}
+.one{background:red;z-index:1;}
+.two{background:blue;left:30px;top:30px;z-index:2;}
+.three{background:green;left:60px;top:60px;z-index:3;}
+
+/* ========== 13. TEXT UNITS VISUAL ========== */
+.units p{
+    margin:4px 0;
+}
+
+/* ========== 14. RESPONSIVE PRODUCTS (CARD UI) ========== */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+.product{
+    padding:15px;
+    background:#fafafa;
+    border-radius:10px;
+    text-align:center;
+    transition:transform 0.4s;
+}
+.product:hover{
+    transform:translateY(-10px);
+}
+</style>
+</head>
+
+<body>
+
+<section>
+<h2>1. 3D Rotate on Hover</h2>
+<div class="rotate-box"></div>
+</section>
+
+<section>
+<h2>2. Flex vs Grid</h2>
+<div class="flex-box">
+<div class="item">Flex</div><div class="item">Flex</div><div class="item">Flex</div>
+</div>
+<div class="grid-box">
+<div class="item">Grid</div><div class="item">Grid</div><div class="item">Grid</div>
+</div>
+</section>
+
+<section>
+<h2>3. Justify Content</h2>
+<div class="justify" style="justify-content:flex-start"><span></span><span></span></div>
+<div class="justify" style="justify-content:center"><span></span><span></span></div>
+<div class="justify" style="justify-content:flex-end"><span></span><span></span></div>
+<div class="justify" style="justify-content:space-between"><span></span><span></span></div>
+<div class="justify" style="justify-content:space-around"><span></span><span></span></div>
+<div class="justify" style="justify-content:space-evenly"><span></span><span></span></div>
+</section>
+
+<section>
+<h2>4. Text Stroke</h2>
+<p class="stroke-text">ADVANCED CSS</p>
+</section>
+
+<section>
+<h2>5. CSS Columns</h2>
+<div class="columns">
+CSS columns allow text to flow like a newspaper layout and improve readability on large screens.
+</div>
+</section>
+
+<section>
+<h2>6. Hyphens</h2>
+<div class="hyphen-box">
+<p class="h-none">extraordinarycommunication</p>
+<p class="h-manual">extra-ordinary-communication</p>
+<p class="h-auto">extraordinarycommunication</p>
+</div>
+</section>
+
+<section>
+<h2>7. Transform Origin</h2>
+<div class="origin-box"></div>
+</section>
+
+<section>
+<h2>8. All Transforms</h2>
+<div class="transform-box"></div>
+</section>
+
+<section>
+<h2>9. 3D Rotation</h2>
+<div class="flip"><div></div></div>
+</section>
+
+<section>
+<h2>10. Transitions</h2>
+<div class="transition-box"></div>
+</section>
+
+<section>
+<h2>11. Move + Rotate</h2>
+<div class="move-box"></div>
+</section>
+
+<section>
+<h2>12. Z-index</h2>
+<div class="stack">
+<div class="one"></div>
+<div class="two"></div>
+<div class="three"></div>
+</div>
+</section>
+
+<section>
+<h2>13. Text Units</h2>
+<div class="units">
+<p style="font-size:16px">PX</p>
+<p style="font-size:2em">EM</p>
+<p style="font-size:2rem">REM</p>
+<p style="font-size:8mm">MM</p>
+<p style="font-size:0.3in">IN</p>
+<p style="font-size:14pt">PT</p>
+<p style="font-size:1cm">CM</p>
+</div>
+</section>
+
+<section>
+<h2>14. Responsive Product Section</h2>
+<div class="products">
+<div class="product">Product A</div>
+<div class="product">Product B</div>
+<div class="product">Product C</div>
+<div class="product">Product D</div>
+</div>
+</section>
+
+</body>
+</html>
